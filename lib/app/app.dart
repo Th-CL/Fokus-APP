@@ -1,0 +1,35 @@
+import 'package:flutter/material.dart';
+import 'package:fokus/app/shared/enums/timer_type.dart';
+import 'package:fokus/app/view/pages/home_page.dart';
+import 'package:fokus/app/view/pages/timer_page.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+class App extends StatelessWidget {
+  const App({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Fokus',
+      theme: ThemeData(
+        useMaterial3: true,
+        textTheme: GoogleFonts.unboundedTextTheme(),
+      ),
+      initialRoute: '/home',
+      routes: {
+        '/home': (context) => const HomePage(),
+      },
+      onGenerateRoute: (settings) {
+        if (settings.name == '/timer') {
+          final args = settings.arguments as TimerType?;
+          return MaterialPageRoute(
+            builder: (context) {
+              return TimerPage(timerType: args ?? TimerType.focus);
+            },
+          );
+        }
+        return null;
+      },
+    );
+  }
+}
